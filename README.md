@@ -2,7 +2,7 @@
 
 ![Opening frame](images/screen.png)
 
-<video src="images/cinematic.mp4" width="720" height="720" controls playsinline></video>
+https://github.com/user-attachments/assets/dcbfb30a-1322-4941-b039-b028a09f28a8
 
 Extract the folder and open **index.html** in desktop Chrome or Edge with WebGL 2 and hardware acceleration enabled. The app runs offline. No build step or server is required.
 
