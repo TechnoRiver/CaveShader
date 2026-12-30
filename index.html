@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cave Explorer V6 · Procedural cinema</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <h1><svg width="36" height="33" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 32 11 13 15 17 23 3 40 32H2ZM10 32 21 16 32 32M16 32 21 25 25 32"/></svg>Cave Explorer <small>V6</small></h1>
+ <nav aria-label="Scene" id="modes"><button data-mode="story" class="active">Cinematic</button><button data-mode="walk">Endless walk</button><button data-mode="cave">Cavern only</button></nav>
+ <button id="hide" title="Hide controls (H)">Hide controls <kbd>H</kbd></button>
+</header>
+<main>
+ <section id="monitor">
+  <div id="stage">
+   <canvas id="scene" aria-label="Rendered cavern. Drag to orbit and scroll to zoom."></canvas>
+   <div id="loading">Building the cavern…</div>
+   <div id="corner"><span id="dims"></span><span id="speed"></span></div>
+   <button id="restore">Show controls</button>
+   <div id="progress" hidden><strong id="status"></strong><progress id="bar" max="1" value="0"></progress><button id="cancel">Cancel</button></div>
+  </div>
+  <div id="transport"><button id="home" title="Start at zero" aria-label="Rewind">↤</button><button id="play" title="Play or pause (space)">▶</button>
+   <output id="clock"></output><input type="range" aria-label="Timeline" id="time" min="0" max="30" step=".01" value="14"><button id="mark" title="Go to the reference composition">14 s</button><button id="fullscreen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+  </div>
+ </section>
+ <aside>
+  <div class="bar"><h2>Scene controls</h2><button id="reset">Reset</button></div>
+  <div class="options">
+   <label>View<select id="camera"><option value="hero">Torch · front</option><option value="back" selected>Torch · rear</option><option value="film">Cinematic</option><option value="wide">Wide chamber</option><option value="portrait">Portrait</option><option value="side">Side angle</option></select></label>
+   <label>Frame<select id="ratio"><option value="stills">Still · 65:118</option><option value="ref">Video · 720 × 1264</option><option value="portrait">Portrait · 9:16</option><option value="wide">Landscape · 16:9</option><option value="square" selected>Square · 1:1</option></select></label>
+   <label>Preview<select id="preview"><option value="0">Draft · 360p</option><option value="1">High · 540p</option><option value="2" selected>Cinematic · 720p</option><option value="3">Ultra · 1080p</option></select></label>
+   <label>Refine when paused<input id="refine" type="checkbox" checked></label>
+   <label>Landmark<select id="jump"><option value="">Jump to…</option><option value="0">Entrance hall</option><option value="3">Cathedral bridge</option><option value="4">Grotto pool</option><option value="2">Rockfall</option><option value="1">Twin passages</option></select></label>
+   <div id="path"></div>
+   <details open><summary>Lighting &amp; atmosphere</summary><div id="lights"></div></details>
+   <details><summary>Geology</summary><label>World seed<input type="number" min="0" max="99999" id="seed" value="43"></label><div id="rocks"></div></details>
+   <details><summary>Lens &amp; motion</summary><div id="lens"></div><p>Drag to turn. Scroll to zoom. Focus and aperture take effect with multiple samples.</p></details>
+   <details open><summary>Offline rendering</summary>
+    <label>Output<select id="size"><option>360</option><option>540</option><option selected>720</option><option>1040</option><option>1080</option><option>2160</option></select></label>
+    <label>Sampling<select id="samples"><option value="1">Quick · 1 sample</option><option value="4">High · 4 samples</option><option value="8" selected>Cinematic · 8 samples</option><option value="16">Fine · 16 samples</option><option value="32">Ultra · 32 samples</option></select></label>
+    <label>Frame rate<select id="fps"><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+    <label>Duration (s)<input id="duration" type="number" min=".1" max="120" step=".1" value="10"></label>
+    <label>Movie starts<select id="from"><option value="zero">At 0 seconds</option><option value="now" selected>At playhead</option></select></label>
+    <label>Motion blur<input id="blur" type="checkbox" checked></label>
+    <p id="info"></p>
+   </details>
+  </div>
+  <div class="actions"><button id="still">Save PNG</button><button class="primary" id="movie">Render movie</button></div>
+ </aside>
+</main>
+<div id="notice" hidden></div>
+<script>window.addEventListener('error',e=>{let n=document.getElementById('notice');n.hidden=false;n.textContent=e.message;document.getElementById('loading').hidden=true})</script>
+<script src="vendor/three.min.js"></script><script src="vendor/mp4-muxer.js"></script><script src="vendor/webm-muxer.js"></script>
+<script src="geology.js"></script><script src="mineral.js"></script><script src="shaders.js"></script><script src="sculpt.js"></script><script src="explorer.js"></script><script src="engine.js"></script><script src="studio.js"></script>
+</body></html>
