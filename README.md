@@ -1,10 +1,18 @@
 # Cave Explorer Shader
 
+Dive into an endless subterranean world with this Cave Explorer shader.
+
 ![Opening frame](images/screen.png)
 
-https://github.com/user-attachments/assets/dcbfb30a-1322-4941-b039-b028a09f28a8
+## Usage
 
 Extract the folder and open **index.html** in desktop Chrome or Edge with WebGL 2 and hardware acceleration enabled. The app runs offline. No build step or server is required.
+
+## Video Sample
+
+Smooth, anti-aliased rendering of the cave shader over a 6-second clip.
+
+https://github.com/user-attachments/assets/dcbfb30a-1322-4941-b039-b028a09f28a8
 
 ## First shot
 
